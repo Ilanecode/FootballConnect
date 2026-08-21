@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Football Connect — Connecter les talents d'aujourd'hui aux clubs de demain</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <meta name="description" content="La plateforme de scouting qui permet aux joueurs amateurs de montrer leur talent et d'être repérés par les clubs professionnels et les sélections.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,21 +93,21 @@
                 </div>
 
                 {{-- Stats --}}
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-6" id="stats-section">
                     <div>
-                        <div class="font-display font-extrabold text-[32px] text-ink leading-none mb-1">10K+</div>
+                        <div class="font-display font-extrabold text-[32px] text-ink leading-none mb-1"><span class="stat-number" data-target="10">0</span>K+</div>
                         <div class="text-[12px] text-ink-soft font-medium uppercase tracking-wider">Joueurs</div>
                     </div>
                     <div>
-                        <div class="font-display font-extrabold text-[32px] text-ink leading-none mb-1">250+</div>
+                        <div class="font-display font-extrabold text-[32px] text-ink leading-none mb-1"><span class="stat-number" data-target="250">0</span>+</div>
                         <div class="text-[12px] text-ink-soft font-medium uppercase tracking-wider">Clubs</div>
                     </div>
                     <div>
-                        <div class="font-display font-extrabold text-[32px] text-ink leading-none mb-1">50+</div>
+                        <div class="font-display font-extrabold text-[32px] text-ink leading-none mb-1"><span class="stat-number" data-target="50">0</span>+</div>
                         <div class="text-[12px] text-ink-soft font-medium uppercase tracking-wider">Pays</div>
                     </div>
                     <div>
-                        <div class="font-display font-extrabold text-[32px] text-ink leading-none mb-1">500+</div>
+                        <div class="font-display font-extrabold text-[32px] text-ink leading-none mb-1"><span class="stat-number" data-target="500">0</span>+</div>
                         <div class="text-[12px] text-ink-soft font-medium uppercase tracking-wider">Recruteurs</div>
                     </div>
                 </div>
@@ -161,6 +162,46 @@
     <script>
         // Si l'image n'est pas trouvée (background), le CSS ne gère pas bien le onerror.
         // On laisse tel quel, l'utilisateur verra le fond ou l'image si elle existe.
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200; // Plus ce chiffre est bas, plus l'animation est rapide
+
+            const animateCounters = () => {
+                counters.forEach(counter => {
+                    const updateCount = () => {
+                        const target = +counter.getAttribute('data-target');
+                        const count = +counter.innerText;
+                        
+                        // Incrément calculé en fonction du nombre cible
+                        const inc = target / speed;
+
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + inc);
+                            setTimeout(updateCount, 10);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCount();
+                });
+            };
+
+            // Utilisation d'IntersectionObserver pour démarrer l'animation quand la section devient visible
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const statsSection = document.getElementById('stats-section');
+            if (statsSection) {
+                observer.observe(statsSection);
+            }
+        });
     </script>
 </body>
 </html>
