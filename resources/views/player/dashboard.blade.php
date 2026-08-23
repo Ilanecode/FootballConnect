@@ -23,7 +23,7 @@
         </div>
 
         <div class="mb-2 text-white">
-            <div class="font-display font-bold text-5xl md:text-6xl mb-2">{{ number_format($viewsTotal) }}</div>
+            <div class="font-display font-bold text-2xl md:text-3xl mb-2">{{ $user->name }}</div>
             <div class="flex flex-wrap items-center gap-3">
                 @if($profile->isCurrentlyPremium())
                     <span class="bg-accent text-white px-3.5 py-1.5 rounded-full text-sm font-semibold flex items-center gap-1.5">

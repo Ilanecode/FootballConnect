@@ -77,7 +77,7 @@
             {{-- Nouvel email --}}
             <div>
                 <label for="email" class="block font-mono text-xs uppercase tracking-[0.1em] text-ink-soft mb-1.5">
-                    Nouvel email *
+                    Nouvel email 
                 </label>
                 <input type="email"
                        id="email"
@@ -99,7 +99,7 @@
             {{-- Mot de passe de confirmation --}}
             <div>
                 <label for="current_password_email" class="block font-mono text-xs uppercase tracking-[0.1em] text-ink-soft mb-1.5">
-                    Mot de passe actuel (confirmation) *
+                    Mot de passe actuel (confirmation) 
                 </label>
                 <div class="relative">
                     <input type="password"
@@ -145,7 +145,7 @@
             {{-- Mot de passe actuel --}}
             <div>
                 <label for="current_password_pwd" class="block font-mono text-xs uppercase tracking-[0.1em] text-ink-soft mb-1.5">
-                    Mot de passe actuel *
+                    Mot de passe actuel 
                 </label>
                 <div class="relative">
                     <input type="password"
@@ -169,7 +169,7 @@
             {{-- Nouveau mot de passe --}}
             <div>
                 <label for="password" class="block font-mono text-xs uppercase tracking-[0.1em] text-ink-soft mb-1.5">
-                    Nouveau mot de passe *
+                    Nouveau mot de passe 
                 </label>
                 <div class="relative">
                     <input type="password"
@@ -210,7 +210,7 @@
             {{-- Confirmer le nouveau mot de passe --}}
             <div>
                 <label for="password_confirmation" class="block font-mono text-xs uppercase tracking-[0.1em] text-ink-soft mb-1.5">
-                    Confirmer le nouveau mot de passe *
+                    Confirmer le nouveau mot de passe 
                 </label>
                 <div class="relative">
                     <input type="password"

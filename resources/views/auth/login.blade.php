@@ -47,14 +47,14 @@
         </button>
 
         {{-- Social Login Options --}}
-        <div class="relative flex items-center justify-center mb-6">
+        <!--<div class="relative flex items-center justify-center mb-6">
             <div class="absolute inset-0 flex items-center">
                 <div class="w-full border-t border-card-border"></div>
             </div>
             <div class="relative bg-card px-4 font-mono text-xs uppercase tracking-[0.1em] text-ink-soft">
                 Ou se connecter avec
             </div>
-        </div>
+        </div>-->
 
         <!--<div class="grid grid-cols-4 gap-3">
             {{-- TikTok --}}

@@ -31,6 +31,12 @@
     </div>
 </div>
 
+@php
+    // Dernière valeur du mois en cours pour les tendances (déjà calculée par le contrôleur)
+    $playersThisMonth = end($inscriptionsChart['players']) ?: 0;
+    $recruitersThisMonth = end($inscriptionsChart['recruiters']) ?: 0;
+@endphp
+
 {{-- 4 KPIs --}}
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
     {{-- Joueurs inscrits --}}
@@ -38,7 +44,12 @@
         <div class="text-sm font-mono uppercase tracking-[0.08em] text-ink-soft mb-3">Joueurs inscrits</div>
         <div class="font-display font-extrabold text-[42px] leading-none text-ink mb-2">{{ number_format($stats['total_players'], 0, ',', ' ') }}</div>
         <div class="text-sm font-medium text-accent flex items-center gap-1">
-            Total
+            @if($playersThisMonth > 0)
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 15l7-7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                +{{ $playersThisMonth }} ce mois-ci
+            @else
+                Total
+            @endif
         </div>
     </div>
 
@@ -47,7 +58,12 @@
         <div class="text-sm font-mono uppercase tracking-[0.08em] text-ink-soft mb-3">Recruteurs</div>
         <div class="font-display font-extrabold text-[42px] leading-none text-ink mb-2">{{ number_format($stats['total_recruiters'], 0, ',', ' ') }}</div>
         <div class="text-sm font-medium text-brand-blue flex items-center gap-1">
-            Total
+            @if($recruitersThisMonth > 0)
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 15l7-7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                +{{ $recruitersThisMonth }} ce mois-ci
+            @else
+                Total
+            @endif
         </div>
     </div>
 
@@ -71,14 +87,14 @@
 </div>
 
 {{-- Charts Grid --}}
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 items-stretch">
 
     {{-- Inscriptions Chart --}}
-    <div class="bg-card border border-card-border rounded-2xl p-6 shadow-[0_4px_24px_rgba(16,36,26,0.06)]">
+    <div class="bg-card border border-card-border rounded-2xl p-6 shadow-[0_4px_24px_rgba(16,36,26,0.06)] flex flex-col min-h-[420px]">
         <h3 class="font-display font-semibold text-lg text-ink mb-2">Inscriptions</h3>
         <p class="text-sm text-ink-soft mb-6">Évolution des inscriptions</p>
 
-        <div class="relative h-[250px] w-full">
+        <div class="relative flex-1 min-h-[250px] w-full">
             {{-- We use chart.js here --}}
             <canvas id="inscriptionsChart"></canvas>
         </div>
@@ -96,10 +112,10 @@
     </div>
 
     {{-- Répartition par pays Chart --}}
-    <div class="bg-card border border-card-border rounded-2xl p-6 shadow-[0_4px_24px_rgba(16,36,26,0.06)]">
+    <div class="bg-card border border-card-border rounded-2xl p-6 shadow-[0_4px_24px_rgba(16,36,26,0.06)] flex flex-col min-h-[420px]">
         <h3 class="font-display font-semibold text-lg text-ink mb-2">Répartition par pays</h3>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-8 h-full min-h-[250px]">
+        <div class="flex-1 flex flex-col sm:flex-row items-center justify-center gap-8">
             @if($countriesChart['has_data'])
                 <div class="relative w-48 h-48">
                     <canvas id="countriesChart"></canvas>
@@ -133,6 +149,13 @@
         // Data passed from PHP
         const inscriptionsChartData = @json($inscriptionsChart);
         const countriesChartData = @json($countriesChart);
+
+        // Calcule un maximum d'axe Y "propre" à partir des vraies données,
+        // au lieu de laisser Chart.js arrondir automatiquement à 5.
+        const allValues = [...inscriptionsChartData.players, ...inscriptionsChartData.recruiters];
+        const dataMax = Math.max(1, ...allValues);
+        // On ajoute un peu de marge au-dessus du pic (+1), arrondi à l'entier supérieur
+        const yAxisMax = dataMax + 1;
 
         // Inscriptions Line Chart
         const ctxInscriptions = document.getElementById('inscriptionsChart').getContext('2d');
@@ -190,7 +213,12 @@
                             drawBorder: false,
                             borderDash: [5, 5]
                         },
-                        beginAtZero: true
+                        beginAtZero: true,
+                        max: yAxisMax,
+                        ticks: {
+                            stepSize: 1,
+                            precision: 0
+                        }
                     }
                 }
             }

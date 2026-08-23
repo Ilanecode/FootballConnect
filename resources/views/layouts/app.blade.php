@@ -162,11 +162,11 @@
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" class="shrink-0"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
                         Signalements
                     </a>
-                    <a href="{{ route('messages.index') }}" class="group flex items-center gap-3 px-6 py-3 text-sm font-medium transition-colors relative {{ request()->routeIs('messages.*') ? 'text-white bg-white/10' : 'text-white/70 hover:text-white hover:bg-white/10' }}">
+                    <!--<a href="{{ route('messages.index') }}" class="group flex items-center gap-3 px-6 py-3 text-sm font-medium transition-colors relative {{ request()->routeIs('messages.*') ? 'text-white bg-white/10' : 'text-white/70 hover:text-white hover:bg-white/10' }}">
                         @if(request()->routeIs('messages.*')) <div class="absolute left-0 top-1 bottom-1 w-[3px] bg-accent rounded-r-sm"></div> @endif
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" class="shrink-0"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                         Messagerie
-                    </a>
+                    </a>-->
                     <a href="{{ route('admin.settings') }}" class="group flex items-center gap-3 px-6 py-3 text-sm font-medium transition-colors relative {{ request()->routeIs('admin.settings*') ? 'text-white bg-white/10' : 'text-white/70 hover:text-white hover:bg-white/10' }}">
                         @if(request()->routeIs('admin.settings*')) <div class="absolute left-0 top-1 bottom-1 w-[3px] bg-accent rounded-r-sm"></div> @endif
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" class="shrink-0"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -175,12 +175,12 @@
                 @endif
             @endauth
 
-            <div class="mt-4 px-6 py-3.5 border-t border-white/10">
+            <!--<div class="mt-4 px-6 py-3.5 border-t border-white/10">
                 <a href="#" class="group flex items-center gap-3 py-2 text-sm font-medium text-white/70 hover:text-white transition-colors">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="shrink-0"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                     Support
                 </a>
-            </div>
+            </div>-->
         </nav>
 
         @auth
@@ -232,7 +232,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
 
-            @if(auth()->check() && !auth()->user()->isPlayer())
+            @if(auth()->check() && !auth()->user()->isPlayer() && !auth()->user()->isAdmin())
             <div class="hidden sm:flex items-center gap-2 bg-card border border-card-border rounded-lg px-4 py-2 flex-1 max-w-[440px]">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" class="shrink-0"><circle cx="11" cy="11" r="7" stroke="currentColor" class="text-ink-soft" stroke-width="2"/><path d="M21 21l-4-4" stroke="currentColor" class="text-ink-soft" stroke-width="2" stroke-linecap="round"/></svg>
                 <input type="text" placeholder="Rechercher joueurs, clubs, régions..." class="bg-transparent border-none outline-none text-sm text-ink w-full placeholder:text-ink-soft">
