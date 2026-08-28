@@ -122,7 +122,7 @@
                 </div>
                 
                 {{-- Main Image --}}
-                <div id="player" class="absolute bottom-0 right-0 lg:-right-10 w-[90%] h-[110%] bg-bottom bg-contain bg-no-repeat z-10 drop-shadow-[0_20px_50px_rgba(57,211,83,0.15)] pointer-events-none mx-auto left-0" style="background-image: url('{{ asset('images/player.png') }}');">
+                <div id="player" class="absolute bottom-0 right-0 lg:-right-10 w-[90%] h-[110%] bg-bottom bg-contain bg-no-repeat z-10 drop-shadow-[0_20px_50px_rgba(57,211,83,0.15)] pointer-events-none mx-auto left-0" style="background-image: url('{{ asset('images/player.png') }}?v=2');">
                     {{-- If no player.png exists, fallback to placeholder --}}
                     <div class="w-full h-full flex flex-col items-center justify-end pb-20 opacity-0 bg-placeholder">
                          <div class="text-9xl font-display font-bold text-accent opacity-20">10</div>
